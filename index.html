@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827">
+  <title>TaskFlow — Task Manager</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark">✓</span><span>TaskFlow</span></div>
+      <div class="side-label">WORKSPACE</div>
+      <button class="nav-item active" data-filter="all"><span>▦</span> All tasks <span class="nav-count" id="allCount">0</span></button>
+      <button class="nav-item" data-filter="active"><span>◷</span> In progress <span class="nav-count" id="activeCount">0</span></button>
+      <button class="nav-item" data-filter="completed"><span>✓</span> Completed <span class="nav-count" id="completedCount">0</span></button>
+      <div class="side-label categories-label">CATEGORIES</div>
+      <button class="nav-item category-nav" data-category="Personal"><span class="dot personal"></span> Personal</button>
+      <button class="nav-item category-nav" data-category="Study"><span class="dot study"></span> Study</button>
+      <button class="nav-item category-nav" data-category="Work"><span class="dot work"></span> Work</button>
+      <button class="nav-item category-nav" data-category="Other"><span class="dot other"></span> Other</button>
+      <div class="sidebar-note"><div class="note-icon">✦</div><strong>Small steps matter.</strong><p>Keep your tasks clear and make progress every day.</p></div>
+      <div class="sidebar-foot">LOCAL & PRIVATE<br><span>Your tasks stay in this browser.</span></div>
+    </aside>
+    <main class="main-content">
+      <header class="topbar"><div><p class="eyebrow">YOUR PERSONAL WORKSPACE</p><h1>Task dashboard</h1></div><div class="date-chip" id="today"></div></header>
+      <section class="stats" aria-label="Task summary">
+        <article class="stat-card"><span class="stat-label">Total tasks</span><div class="stat-row"><strong id="totalStat">0</strong><span class="stat-symbol">▦</span></div><span class="stat-caption">Tasks in your workspace</span></article>
+        <article class="stat-card"><span class="stat-label">In progress</span><div class="stat-row"><strong id="activeStat">0</strong><span class="stat-symbol orange">◷</span></div><span class="stat-caption">Still to be completed</span></article>
+        <article class="stat-card"><span class="stat-label">Completed</span><div class="stat-row"><strong id="doneStat">0</strong><span class="stat-symbol green">✓</span></div><span class="stat-caption">Tasks you've finished</span></article>
+      </section>
+      <section class="task-panel">
+        <div class="panel-heading"><div><h2>My tasks</h2><p>Organize your day, one task at a time.</p></div><button id="clearCompleted" class="text-button">Clear completed</button></div>
+        <form id="form" class="add-form">
+          <label class="sr-only" for="text">Task name</label><input id="text" maxlength="200" placeholder="What needs to get done?" autocomplete="off">
+          <label class="sr-only" for="category">Category</label><select id="category"><option>Personal</option><option>Study</option><option>Work</option><option>Other</option></select>
+          <label class="sr-only" for="priority">Priority</label><select id="priority"><option value="medium">Medium</option><option value="low">Low</option><option value="high">High</option></select>
+          <button class="add-button" type="submit"><span>＋</span> Add task</button>
+        </form>
+        <div class="toolbar"><div class="filters"><button class="filter-btn selected" data-filter="all">All</button><button class="filter-btn" data-filter="active">Active</button><button class="filter-btn" data-filter="completed">Completed</button></div><div class="search-box"><span>⌕</span><label class="sr-only" for="search">Search tasks</label><input id="search" placeholder="Search tasks..."></div></div>
+        <div id="message" role="status" aria-live="polite"></div>
+        <ul id="list" class="task-list"></ul>
+        <div id="empty" class="empty-state"><div class="empty-icon">✦</div><h3>No tasks here yet</h3><p>Add a task above to get started.</p></div>
+        <div class="list-footer"><span id="footerCount">0 tasks</span><span>Saved automatically</span></div>
+      </section>
+      <footer>TaskFlow <span>•</span> Beginner JavaScript project <span>•</span> Data stored locally</footer>
+    </main>
+  </div>
+</body>
+</html>
